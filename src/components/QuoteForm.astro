@@ -1,0 +1,63 @@
+---
+import contact from '../data/contact.json';
+import { t, type Locale } from '../i18n/ui';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const key = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+const kinds = ['new', 'menu', 'fix', 'other'] as const;
+---
+<form class="quote" method="post" action="https://api.web3forms.com/submit" data-quote>
+  <input type="hidden" name="access_key" value={key} />
+  <input type="hidden" name="subject" value={`Portfolio (${lang})`} />
+  <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+  <fieldset>
+    <legend>{t(lang, 'quote.kind')}</legend>
+    <div class="kinds">
+      {kinds.map((k, i) => (
+        <label><input type="radio" name="kind" value={k} checked={i === 0} /> {t(lang, `quote.kind.${k}`)}</label>
+      ))}
+    </div>
+  </fieldset>
+
+  <label for="q-idea">{t(lang, 'quote.idea')}</label>
+  <textarea id="q-idea" name="idea" rows="6" required minlength="15" aria-describedby="q-idea-hint"></textarea>
+  <small id="q-idea-hint">{t(lang, 'quote.idea.hint')}</small>
+
+  <div class="pair">
+    <div>
+      <label for="q-server">{t(lang, 'quote.server')}</label>
+      <input id="q-server" name="server" placeholder="Paper 26.4" autocomplete="off" />
+    </div>
+    <div>
+      <label for="q-budget">{t(lang, 'quote.budget')}</label>
+      <input id="q-budget" name="budget" autocomplete="off" />
+    </div>
+  </div>
+
+  <label for="q-reply">{t(lang, 'quote.reply')}</label>
+  <input id="q-reply" name="reply" required autocomplete="email" />
+
+  <button type="submit" data-label={t(lang, 'quote.send')} data-busy={t(lang, 'quote.sending')}>{t(lang, 'quote.send')}</button>
+  <p class="status" role="status" aria-live="polite" data-sent={t(lang, 'quote.sent')} data-error={t(lang, 'quote.error')}></p>
+  {contact.discord && <p class="discord">{t(lang, 'quote.discord')} <strong>{contact.discord}</strong></p>}
+</form>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-quote]')) {
+    const status = form.querySelector<HTMLElement>('.status')!;
+    const button = form.querySelector<HTMLButtonElement>('button')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      button.disabled = true;
+      button.textContent = button.dataset.busy!;
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } }).catch(() => null);
+      const ok = res?.ok && (await res.json().catch(() => ({}))).success;
+      status.textContent = ok ? status.dataset.sent! : status.dataset.error!;
+      if (ok) form.reset();
+      button.disabled = false;
+      button.textContent = button.dataset.label!;
+    });
+  }
+</script>

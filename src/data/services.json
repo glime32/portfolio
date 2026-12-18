@@ -1,0 +1,6 @@
+[
+  { "id": "fix", "order": 1, "title": { "en": "Fix or port to a new version", "fr": "Correctif ou passage à une nouvelle version" }, "priceFrom": 5, "priceTo": 15 },
+  { "id": "small", "order": 2, "title": { "en": "Small plugin", "fr": "Petit plugin" }, "priceFrom": 10, "priceTo": 30 },
+  { "id": "medium", "order": 3, "title": { "en": "Medium plugin", "fr": "Plugin moyen" }, "priceFrom": 40, "priceTo": 100 },
+  { "id": "interface", "order": 4, "title": { "en": "Drawn in-game interface", "fr": "Interface dessinée en jeu" }, "priceFrom": null, "priceTo": null }
+]

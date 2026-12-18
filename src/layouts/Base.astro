@@ -1,0 +1,73 @@
+---
+import '../styles/global.css';
+import contact from '../data/contact.json';
+import plex from '../assets/fonts/ibm-plex-sans-400-normal.woff2?url';
+import { t, other, path, asset, type Locale } from '../i18n/ui';
+
+interface Props {
+  lang: Locale;
+  title?: string;
+  description?: string;
+  slug?: string;
+  image?: string;
+  jsonLd?: object;
+}
+
+const { lang, title = t(lang, 'meta.title'), description = t(lang, 'meta.description'), slug = '', image = '/og.png', jsonLd } = Astro.props;
+const site = Astro.site!;
+const url = (l: Locale) => new URL(path(l, slug), site).href;
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'glime32',
+  url: url('en'),
+  jobTitle: 'Minecraft plugin developer',
+  knowsAbout: ['Minecraft plugins', 'Paper API', 'Java', 'Rust'],
+  sameAs: [contact.github],
+};
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url(lang)} />
+    <link rel="alternate" hreflang="en" href={url('en')} />
+    <link rel="alternate" hreflang="fr" href={url('fr')} />
+    <link rel="alternate" hreflang="x-default" href={url('en')} />
+    <link rel="icon" href={asset('/favicon.svg')} type="image/svg+xml" />
+    <link rel="preload" href={plex} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="glime32" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url(lang)} />
+    <meta property="og:image" content={new URL(asset(image), site).href} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'fr_FR'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#080F1C" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd ?? person)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t(lang, 'skip')}</a>
+    <div class="page">
+      <header class="top">
+        <a class="brand" href={path(lang)}>glime32</a>
+        <nav>
+          <a href={`${path(lang)}#work`}>{t(lang, 'nav.work')}</a>
+          <a href={`${path(lang)}#prices`}>{t(lang, 'nav.prices')}</a>
+          <a href={path(other(lang), slug)} hreflang={other(lang)} lang={other(lang)} title={t(lang, 'nav.switchLabel')}>{t(lang, 'nav.switch')}</a>
+          <a class="contact" href={`${path(lang)}#contact`}>{t(lang, 'nav.contact')}</a>
+        </nav>
+      </header>
+      <main id="main"><slot /></main>
+      <footer class="bottom">
+        <span>glime32, {new Date().getFullYear()}</span>
+        <a href={contact.github}>GitHub</a>
+      </footer>
+    </div>
+  </body>
+</html>

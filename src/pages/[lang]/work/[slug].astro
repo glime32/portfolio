@@ -1,0 +1,50 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { t, path, asset, formatDate, locales, type Locale } from '../../../i18n/ui';
+import { projectsFor } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const lang of locales) {
+    for (const { project, slug } of await projectsFor(lang)) {
+      if (project.data.caseStudy) paths.push({ params: { lang, slug }, props: { project } });
+    }
+  }
+  return paths;
+}
+
+const lang = Astro.params.lang as Locale;
+const { project } = Astro.props;
+const { Content } = await render(project);
+const d = project.data;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: d.title,
+  description: d.summary,
+  applicationCategory: 'GameApplication',
+  operatingSystem: 'Minecraft Java Edition server (Paper)',
+  author: { '@type': 'Person', name: 'glime32' },
+};
+---
+<Base lang={lang} title={`${d.title}, glime32`} description={d.summary} slug={`work/${Astro.params.slug}/`} image={d.cover} jsonLd={jsonLd}>
+  <article class="case">
+    <p class="back"><a href={`${path(lang)}#work`}>{t(lang, 'case.back')}</a></p>
+    <h1>{d.title}</h1>
+    <p class="when"><time datetime={d.date.toISOString().slice(0, 10)}>{formatDate(d.date, lang)}</time></p>
+    {d.video ? (
+      <video id="video" class="shot" controls muted loop playsinline preload="none" poster={asset(d.cover!)} width="1280" height="720" aria-label={d.coverAlt}>
+        <source src={asset(d.video)} type="video/mp4" />
+      </video>
+    ) : d.cover && <img class="shot" src={asset(d.cover)} alt={d.coverAlt} width="1920" height="1080" />}
+    <dl class="facts">
+      {d.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+    </dl>
+    <div class="prose"><Content /></div>
+    {d.gallery.map((g) => (
+      <figure><img class="shot" src={asset(g.src)} alt={g.alt} width="1920" height="1080" loading="lazy" decoding="async" /><figcaption>{g.alt}</figcaption></figure>
+    ))}
+    <p class="case-cta">{t(lang, 'case.cta')} <a href={`${path(lang)}#contact`}>{t(lang, 'case.ctaLink')}</a>.</p>
+  </article>
+</Base>

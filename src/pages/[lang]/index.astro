@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Entry from '../../components/Entry.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+import { t, locales, type Locale } from '../../i18n/ui';
+import { projectsFor, services, price } from '../../lib/content';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Locale;
+const projects = await projectsFor(lang);
+const offer = await services();
+const testimonials = await getCollection('testimonials');
+---
+<Base lang={lang}>
+  <p class="intro">
+    {t(lang, 'intro.1')} {t(lang, 'intro.2')} <a href="#contact">{t(lang, 'intro.link')}</a> {t(lang, 'intro.3')}
+  </p>
+
+  <section id="work" aria-labelledby="work-title">
+    <h2 id="work-title" class="visually-hidden">{t(lang, 'nav.work')}</h2>
+    {projects.map(({ project, slug }, i) => <Entry lang={lang} project={project} slug={slug} first={i === 0} />)}
+  </section>
+
+  {testimonials.length > 0 && (
+    <section class="said">
+      {testimonials.map(({ data }) => (
+        <blockquote cite={data.source}>
+          <p>{data.quote[lang]}</p>
+          <footer><a href={data.source}>{data.author}</a>, {data.role}</footer>
+        </blockquote>
+      ))}
+    </section>
+  )}
+
+  <section id="prices" class="block" aria-labelledby="prices-title">
+    <h2 id="prices-title">{t(lang, 'prices.title')}</h2>
+    <p>{t(lang, 'prices.lead')}</p>
+    <table>
+      <tbody>
+        {offer.map(({ data }) => (
+          <tr><th scope="row">{data.title[lang]}</th><td>{price(data.priceFrom, data.priceTo, lang, t(lang, 'prices.onQuote'))}</td></tr>
+        ))}
+      </tbody>
+    </table>
+    <h3>{t(lang, 'steps.title')}</h3>
+    <ol class="steps">
+      <li>{t(lang, 'steps.1')}</li>
+      <li>{t(lang, 'steps.2')}</li>
+      <li>{t(lang, 'steps.3')}</li>
+      <li>{t(lang, 'steps.4')}</li>
+    </ol>
+  </section>
+
+  <section id="contact" class="block" aria-labelledby="contact-title">
+    <h2 id="contact-title">{t(lang, 'quote.title')}</h2>
+    <p>{t(lang, 'quote.lead')}</p>
+    <QuoteForm lang={lang} />
+  </section>
+</Base>
