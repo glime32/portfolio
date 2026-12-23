@@ -6,7 +6,7 @@ summary: The three best players of the week, as statues at spawn, with their own
 caseStudy: true
 status: released
 repo: https://github.com/glime32/podium
-cover: /media/podium/podium.png
+cover: /media/podium/podium.webp
 coverAlt: Three player statues on steps of gold, iron and copper. Each holds a pickaxe, with its name and score written on its step.
 video: /media/podium/film.mp4
 facts:

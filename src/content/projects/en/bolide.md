@@ -6,7 +6,7 @@ summary: A meteorite falls near the players, digs a crater and leaves a core to 
 caseStudy: true
 status: released
 repo: https://github.com/glime32/bolide
-cover: /media/bolide/chute.png
+cover: /media/bolide/chute.webp
 coverAlt: A burning rock comes down towards a meadow, in front of the sun, with a long trail of flames and smoke behind it.
 video: /media/bolide/film.mp4
 facts:

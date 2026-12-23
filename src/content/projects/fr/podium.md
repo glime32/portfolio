@@ -6,7 +6,7 @@ summary: Les trois meilleurs joueurs de la semaine, en statues au spawn, avec le
 caseStudy: true
 status: released
 repo: https://github.com/glime32/podium
-cover: /media/podium/podium.png
+cover: /media/podium/podium.webp
 coverAlt: Trois statues de joueurs sur des marches d'or, de fer et de cuivre. Chacune porte une pioche, son nom et son score sont écrits sur sa marche.
 video: /media/podium/film.mp4
 facts:

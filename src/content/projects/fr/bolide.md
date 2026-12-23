@@ -6,7 +6,7 @@ summary: Une météorite tombe près des joueurs, creuse un cratère et laisse u
 caseStudy: true
 status: released
 repo: https://github.com/glime32/bolide
-cover: /media/bolide/chute.png
+cover: /media/bolide/chute.webp
 coverAlt: Un rocher en feu descend vers une prairie, devant le soleil. Une longue traînée de flammes et de fumée le suit.
 video: /media/bolide/film.mp4
 facts:
