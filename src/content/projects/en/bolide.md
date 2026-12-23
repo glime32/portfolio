@@ -30,7 +30,9 @@ Inside the crater, only the core can be broken. Nothing can be placed there, pus
 
 ## It chooses where to land
 
-The plugin looks for open, natural ground, away from trees, water and builds. Then it announces the crater to claim plugins as an explosion. If one of them protects even a single block, it looks elsewhere. So it does not need to know any of those plugins.
+The plugin looks for open, natural ground, away from trees, water and builds, then asks whether that ground is protected. A single protected block is enough: it looks elsewhere.
+
+My first idea was to ask every protection plugin at once, by announcing an explosion. Trying it with the real ones proved it wrong twice: WorldGuard let it through, and GriefPrevention refused everywhere, even in the wild. The plugin now talks to those two in their own terms, and keeps the explosion for the others. It asks again right before the fall, in case somebody claimed the land in the meantime.
 
 ## A crater that belongs in the landscape
 

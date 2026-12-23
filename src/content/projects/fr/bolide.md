@@ -30,7 +30,9 @@ Dans le cratère, seul le noyau se casse. On ne peut rien y poser, y pousser ni 
 
 ## Il choisit où tomber
 
-Le plugin cherche un terrain naturel et dégagé, loin des arbres, de l'eau et des constructions. Puis il annonce le cratère aux plugins de protection comme une explosion. Si l'un d'eux protège ne serait-ce qu'un bloc, il va voir ailleurs. Il n'a donc besoin de connaître aucun de ces plugins.
+Le plugin cherche un terrain naturel et dégagé, loin des arbres, de l'eau et des constructions, puis il demande si ce terrain est protégé. Un seul bloc protégé suffit : il va voir ailleurs.
+
+Ma première idée était de poser la question à tous les plugins de protection d'un coup, en leur annonçant une explosion. En l'essayant avec les vrais, j'ai vu que c'était faux deux fois : WorldGuard laissait passer, et GriefPrevention refusait partout, même en pleine nature. Le plugin leur parle maintenant dans leur langue, et garde l'explosion pour les autres. Il repose la question juste avant la chute, au cas où un joueur aurait protégé le terrain entre-temps.
 
 ## Un cratère qui va avec le paysage
 
