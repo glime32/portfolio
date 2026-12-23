@@ -2,7 +2,7 @@
 title: Vigie
 date: 2026-12-23
 tag: Paper and Folia 26.3
-summary: A web page that tells server owners when their new players leave, and what they were doing just before. It runs on their own server, with no account.
+summary: A web page that tells server owners when their new players leave, and what they were doing just before. It runs on their own server, with no account. The picture shows sample data.
 caseStudy: true
 status: released
 repo: https://github.com/glime32/vigie

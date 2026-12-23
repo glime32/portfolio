@@ -2,7 +2,7 @@
 title: Vigie
 date: 2026-12-23
 tag: Paper et Folia 26.3
-summary: Une page web qui dit au propriétaire d'un serveur à quel moment partent ses nouveaux joueurs, et ce qu'ils faisaient juste avant. Elle tourne sur son propre serveur, sans compte.
+summary: Une page web qui dit au propriétaire d'un serveur à quel moment partent ses nouveaux joueurs, et ce qu'ils faisaient juste avant. Elle tourne sur son propre serveur, sans compte. L'image montre des données inventées.
 caseStudy: true
 status: released
 repo: https://github.com/glime32/vigie
