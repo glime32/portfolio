@@ -1,0 +1,16 @@
+Démonstrations de sites de commerces, par glime32.
+Les commerces, les adresses, la ville et les horaires sont inventés.
+Les numéros commencent par 04 65 71 : l'Arcep réserve cette série aux
+fictions et ne l'attribue à personne (décision 25-2215).
+
+Photos du bistrot, toutes en CC0 (usage libre, sans mention obligatoire),
+détourées et réduites :
+- plat.webp       https://wordpress.org/photos/photo/9736b17dd7/
+- tartelette.webp https://wordpress.org/photos/photo/96869a475d/ (Alina Kakshapati)
+- cafe.webp       https://wordpress.org/photos/photo/20865b807e/
+- veloute.webp    https://www.rawpixel.com/image/5927637/photo-image-public-domain-halloween-food
+
+Polices, toutes sous licence SIL Open Font License 1.1, réduites au français :
+Caprasimo, Familjen Grotesk, Anybody, Literata, Commissioner (fontsource.org).
+
+Dessins, plans et mèches : faits pour ces pages.

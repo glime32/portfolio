@@ -5,18 +5,19 @@ import { t, path, asset, formatDate, type Locale } from '../i18n/ui';
 interface Props { lang: Locale; project: CollectionEntry<'projects'>; slug: string; first?: boolean }
 const { lang, project, slug, first = false } = Astro.props;
 const d = project.data;
+const page = d.caseStudy ? path(lang, `work/${slug}/`) : d.demo ? asset(d.demo) : d.repo;
 const status = t(lang, `status.${d.status}`);
 ---
 <article class="entry">
   <time datetime={d.date.toISOString().slice(0, 10)}>{formatDate(d.date, lang)}</time>
   <div>
     <h3>
-      {d.caseStudy ? <a href={path(lang, `work/${slug}/`)}>{d.title}</a> : d.repo ? <a href={d.repo}>{d.title}</a> : d.title}
+      {page ? <a href={page}>{d.title}</a> : d.title}
       <small>{d.tag}{status && `, ${status}`}</small>
     </h3>
     <p>{d.summary}</p>
     {d.cover && (
-      <a class="shot" href={path(lang, `work/${slug}/`)} tabindex="-1">
+      <a class="shot" href={page} tabindex="-1">
         <img src={asset(d.cover)} alt={d.coverAlt} width="1920" height="1080" loading={first ? 'eager' : 'lazy'} fetchpriority={first ? 'high' : 'auto'} decoding="async" />
       </a>
     )}
@@ -24,6 +25,7 @@ const status = t(lang, `status.${d.status}`);
     <p class="links">
       {d.caseStudy && <a href={path(lang, `work/${slug}/`)}>{t(lang, 'entry.read')}</a>}
       {d.caseStudy && d.video && <a href={`${path(lang, `work/${slug}/`)}#video`}>{t(lang, 'entry.video')}</a>}
+      {d.demo && <a href={asset(d.demo)}>{t(lang, 'entry.demo')}</a>}
       {d.repo && <a href={d.repo}>{t(lang, 'entry.source')}</a>}
     </p>
   </div>

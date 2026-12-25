@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Dos rond, librairie (démonstration)</title>
+<meta name="description" content="Démonstration de site pour une librairie. Cette librairie est inventée.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b3a2f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%23b3261e' d='M2 2h4v14H2z'/><path fill='%23dba21c' d='M7 0h3v16H7z'/><path fill='%231f3d63' d='M11 3h4v13h-4z'/></svg>">
+<link rel="preload" href="anybody.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Anybody; src: url(anybody.woff2) format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
+@font-face { font-family: Literata; src: url(literata.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+:root { --mur: #d3dfc4; --encre: #16261f; --bois: #1b3a2f; --garance: #a3211a; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--mur); color: var(--encre); font: 1.125rem/1.6 Literata, Georgia, serif; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+h1, h2, h3 { font-family: Anybody, Impact, sans-serif; line-height: 1; text-wrap: balance; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; }
+.demo { background: var(--bois); color: #fff; padding: .5rem 1rem; font-size: .9375rem; text-align: center; }
+.page { width: min(100% - 2.5rem, 74rem); margin-inline: auto; }
+
+.tete { padding-block: 1.75rem; display: grid; gap: 1.25rem; }
+.tete h1 { font-size: clamp(3.5rem, 1rem + 11.5vw, 9.5rem); font-weight: 800; font-stretch: 78%; letter-spacing: -.02em; line-height: .82; }
+.tete p { max-width: 32em; }
+.etat { font-weight: 700; margin-top: .6rem; }
+.etat::before { content: ""; display: inline-block; width: .7em; height: .7em; margin-right: .5em; border-radius: 50%; background: var(--garance); }
+.etat[data-etat=ouvert]::before { background: #1d7a46; }
+.tete .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; margin-top: 1rem; }
+.appel { display: inline-flex; align-items: center; min-height: 3rem; padding: .4rem 1.2rem; background: var(--encre); color: #fff; font-weight: 700; text-decoration: none; }
+.appel:hover { background: var(--garance); }
+
+.etagere { display: flex; align-items: flex-end; height: clamp(17rem, 44vh, 25rem); padding: 1.75rem max(.5rem, calc((100% - 74rem) / 2)) 0; border-bottom: 18px solid var(--bois); box-shadow: 0 10px 14px -8px #16261f66; }
+.dos {
+  flex: var(--e, 3) 1 0; min-width: 0; height: var(--h, 90%); position: relative; border: 0; padding: 0; margin: 0;
+  color: var(--t, #fff); background: linear-gradient(90deg, #0005, #0000 22%, #fff3 42%, #0000 62%, #0006), var(--c); border-radius: 5px 5px 0 0 / 9px 9px 0 0;
+  font: 700 clamp(1.125rem, .8rem + 1.25vw, 2rem)/1 Anybody, sans-serif; font-stretch: var(--l, 100%);
+  display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform .28s cubic-bezier(.3, 1.4, .5, 1);
+}
+.dos::before, .dos::after { content: ""; position: absolute; inset-inline: 0; height: 5px; background: linear-gradient(90deg, #0004, #fff6 45%, #0005); }
+.dos::before { top: 9%; } .dos::after { bottom: 7%; }
+.dos span { writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap; }
+button.dos:hover { transform: translateY(-8px); }
+button.dos[aria-selected=true] { transform: translateY(-26px); }
+button.dos:focus-visible { z-index: 1; outline-offset: -5px; outline-color: #fff; box-shadow: 0 0 0 3px var(--encre); }
+i.dos { cursor: default; }
+
+.rayon { padding-block: 2.5rem 3.5rem; display: grid; gap: 1.5rem 4rem; }
+.rayon[hidden] { display: none; }
+.rayon h2 { font-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem); font-weight: 800; font-stretch: 80%; color: var(--c); }
+.rayon ul { list-style: none; }
+.rayon li { padding: .9rem 0; border-top: 2px solid #16261f40; }
+.rayon cite { font-style: normal; font-weight: 700; font-size: 1.25rem; }
+.rayon p { max-width: 30em; }
+
+.commande { background: var(--garance); color: #fff; padding-block: 3rem; }
+.commande .page { display: grid; gap: 1rem 4rem; }
+.commande h2 { font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem); font-weight: 800; font-stretch: 80%; }
+.commande a { font-weight: 700; }
+.commande .tel { font: 800 clamp(2rem, 1.2rem + 3.4vw, 3.5rem)/1.2 Anybody, sans-serif; font-stretch: 80%; font-feature-settings: "tnum"; }
+
+.pratique { display: grid; gap: 3rem 4rem; padding-block: 3.5rem; }
+.pratique h2 { font-size: 2rem; font-weight: 800; font-stretch: 85%; margin-bottom: 1rem; }
+table { border-collapse: collapse; width: 100%; max-width: 26rem; }
+th, td { text-align: left; font-weight: 400; padding: .3rem 0; vertical-align: top; }
+.auj th, .auj td { font-weight: 800; }
+.auj th { box-shadow: -10px 0 0 var(--mur), -14px 0 0 var(--garance); }
+.plan svg { display: block; width: 100%; height: auto; margin-bottom: 1rem; }
+.plan text { font: 600 14px Literata, serif; fill: var(--encre); }
+dl { margin: 0; } dt { font-weight: 700; } dd { margin: 0 0 1rem; }
+footer { background: var(--bois); color: #fff; padding: 1.5rem 0 2rem; font-size: 1rem; }
+
+@media (max-width: 47.99rem) { .large { display: none; } }
+@media (min-width: 48rem) {
+  .tete { grid-template-columns: 7fr 5fr; gap: 3rem; align-items: end; padding-block: 2.5rem 1.5rem; }
+  .rayon, .commande .page { grid-template-columns: 5fr 7fr; }
+  .rayon > div { align-self: start; }
+  .pratique { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 66rem) { .pratique { grid-template-columns: 5fr 5fr 4fr; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .dos { transition: none; } }
+</style>
+</head>
+<body>
+<aside class="demo" aria-label="Démonstration">Démonstration : cette librairie est inventée, son adresse et son numéro aussi.</aside>
+<main>
+  <header class="tete page">
+    <h1>Le Dos rond</h1>
+    <div>
+      <p>Librairie de quartier, livres neufs et d’occasion. Si un titre manque en rayon, il arrive en deux ou trois jours.</p>
+      <p class="etat" data-etat>Du mardi au samedi</p>
+      <p class="actions"><a class="appel" href="tel:+33465710186">Appeler le 04 65 71 01 86</a> <a href="#venir">Venir à la librairie</a></p>
+    </div>
+  </header>
+
+  <div class="etagere" role="tablist" aria-label="Les rayons">
+    <i class="dos large" aria-hidden="true" style="--c:#7d8f3a;--h:78%;--e:1.2"></i>
+    <button class="dos" role="tab" id="t-romans" aria-controls="romans" aria-selected="true" style="--c:#a3211a;--h:96%;--e:4;--l:120%"><span>Romans</span></button>
+    <button class="dos" role="tab" id="t-polars" aria-controls="polars" aria-selected="false" tabindex="-1" style="--c:#1c1f26;--h:84%;--e:3;--l:70%"><span>Polars</span></button>
+    <i class="dos large" aria-hidden="true" style="--c:#d8b9a0;--h:88%;--e:1"></i>
+    <button class="dos" role="tab" id="t-bd" aria-controls="bd" aria-selected="false" tabindex="-1" style="--c:#dba21c;--t:#16261f;--h:100%;--e:4.4;--l:90%"><span>Bande dessinée</span></button>
+    <button class="dos" role="tab" id="t-jeunesse" aria-controls="jeunesse" aria-selected="false" tabindex="-1" style="--c:#e58f86;--t:#16261f;--h:76%;--e:3.6;--l:130%"><span>Jeunesse</span></button>
+    <i class="dos large" aria-hidden="true" style="--c:#1f3d63;--h:92%;--e:1.3"></i>
+    <i class="dos large" aria-hidden="true" style="--c:#ece7d6;--h:86%;--e:1"></i>
+    <button class="dos" role="tab" id="t-voyage" aria-controls="voyage" aria-selected="false" tabindex="-1" style="--c:#1f5f8b;--h:90%;--e:3.2;--l:85%"><span>Voyage</span></button>
+    <button class="dos" role="tab" id="t-poesie" aria-controls="poesie" aria-selected="false" tabindex="-1" style="--c:#f1ead8;--t:#a3211a;--h:80%;--e:2.6;--l:60%"><span>Poésie</span></button>
+    <button class="dos" role="tab" id="t-theatre" aria-controls="theatre" aria-selected="false" tabindex="-1" style="--c:#2c6e4f;--h:94%;--e:3.4;--l:105%"><span>Théâtre</span></button>
+    <i class="dos large" aria-hidden="true" style="--c:#a3211a;--h:82%;--e:1.1"></i>
+    <button class="dos" role="tab" id="t-sciences" aria-controls="sciences" aria-selected="false" tabindex="-1" style="--c:#c65f1e;--t:#16261f;--h:87%;--e:3.2;--l:75%"><span>Sciences</span></button>
+    <button class="dos" role="tab" id="t-occasion" aria-controls="occasion" aria-selected="false" tabindex="-1" style="--c:#6b4a35;--h:98%;--e:3.8;--l:110%"><span>Occasion</span></button>
+    <i class="dos large" aria-hidden="true" style="--c:#dba21c;--h:80%;--e:1.2"></i>
+  </div>
+
+  <div class="page" id="rayons">
+    <section class="rayon" role="tabpanel" id="romans" aria-labelledby="t-romans" style="--c:#a3211a">
+      <div><h2>Romans</h2><p>Le plus grand mur de la librairie, classé par auteur et sans séparer la France du reste du monde.</p></div>
+      <ul>
+        <li><cite>La Princesse de Clèves</cite>, Madame de La Fayette<br>1678, et l’on discute encore de l’aveu qu’elle fait à son mari.</li>
+        <li><cite>Au Bonheur des Dames</cite>, Émile Zola<br>Un grand magasin avale les petites boutiques de sa rue.</li>
+        <li><cite>Le Grand Meaulnes</cite>, Alain-Fournier<br>Une fête dans un domaine que personne ne retrouve ensuite.</li>
+      </ul>
+    </section>
+    <section class="rayon" role="tabpanel" id="polars" aria-labelledby="t-polars" style="--c:#1c1f26">
+      <div><h2>Polars</h2><p>Près de la caisse, pour garder un œil dessus. Les poches d’un côté, les grands formats de l’autre.</p></div>
+      <ul>
+        <li><cite>Le Mystère de la chambre jaune</cite>, Gaston Leroux<br>Une pièce fermée de l’intérieur, et une victime dedans.</li>
+        <li><cite>Arsène Lupin, gentleman-cambrioleur</cite>, Maurice Leblanc<br>Neuf nouvelles. Dans la première, il se fait arrêter.</li>
+        <li><cite>Le Chien des Baskerville</cite>, Arthur Conan Doyle<br>Sherlock Holmes sur la lande, dans le brouillard.</li>
+      </ul>
+    </section>
+    <section class="rayon" role="tabpanel" id="bd" aria-labelledby="t-bd" style="--c:#7a5600">
+      <div><h2>Bande dessinée</h2><p>Deux bacs à fouiller debout et un banc pour lire le début. Les mangas sont juste derrière.</p></div>
+      <ul>
+        <li><cite>Monsieur Vieux Bois</cite>, Rodolphe Töpffer<br>L’une des toutes premières bandes dessinées, dessinée en 1827.</li>
+        <li><cite>Little Nemo</cite>, Winsor McCay<br>Un rêve par page. Il se réveille toujours à la dernière case.</li>
+        <li><cite>La Famille Fenouillard</cite>, Christophe<br>Une famille de bonnetiers part en voyage et se perd partout.</li>
+      </ul>
+    </section>
+    <section class="rayon" role="tabpanel" id="jeunesse" aria-labelledby="t-jeunesse" style="--c:#9c2f2a">
+      <div><h2>Jeunesse</h2><p>Au fond, à hauteur d’enfant, avec un tapis. Lecture à voix haute le mercredi à 15 h 30.</p></div>
+      <ul>
+        <li><cite>Histoires comme ça</cite>, Rudyard Kipling<br>Comment l’éléphant a eu sa trompe. À lire à voix haute, dès 5 ans.</li>
+        <li><cite>Les Aventures de Pinocchio</cite>, Carlo Collodi<br>Trente-six chapitres courts, un par soir. Dès 7 ans.</li>
+        <li><cite>Alice au pays des merveilles</cite>, Lewis Carroll<br>Pour ceux qui aiment les questions sans réponse. Dès 9 ans.</li>
+      </ul>
+    </section>
+    <section class="rayon" role="tabpanel" id="voyage" aria-labelledby="t-voyage" style="--c:#1f5f8b">
+      <div><h2>Voyage</h2><p>Récits, guides et cartes au 1:25 000 de la région. Les cartes se déplient sur la grande table.</p></div>
+      <ul>
+        <li><cite>Voyage avec un âne dans les Cévennes</cite>, Robert Louis Stevenson<br>Douze jours de marche en 1878. L’ânesse s’appelle Modestine.</li>
+        <li><cite>Le Tour du monde en quatre-vingts jours</cite>, Jules Verne<br>Un pari, un valet, et un jour de trop.</li>
+        <li><cite>Au soleil</cite>, Guy de Maupassant<br>L’Algérie de l’été 1881, racontée par un journaliste.</li>
+      </ul>
+    </section>
+    <section class="rayon" role="tabpanel" id="poesie" aria-labelledby="t-poesie" style="--c:#a3211a">
+      <div><h2>Poésie</h2><p>Une petite étagère, à côté de la fenêtre. Prenez un recueil, ouvrez-le au milieu.</p></div>
+      <ul>
+        <li><cite>Alcools</cite>, Guillaume Apollinaire<br>Il a retiré toute la ponctuation juste avant l’impression.</li>
+        <li><cite>Sonnets</cite>, Louise Labé<br>Vingt-quatre poèmes d’amour, publiés à Lyon en 1555.</li>
+        <li><cite>Les Fleurs du mal</cite>, Charles Baudelaire<br>Condamné en 1857, dans toutes les bibliothèques depuis.</li>
+      </ul>
+    </section>
+    <section class="rayon" role="tabpanel" id="theatre" aria-labelledby="t-theatre" style="--c:#2c6e4f">
+      <div><h2>Théâtre</h2><p>Les pièces au programme du lycée sont gardées en plusieurs exemplaires toute l’année.</p></div>
+      <ul>
+        <li><cite>Cyrano de Bergerac</cite>, Edmond Rostand<br>Cinq actes en vers. La tirade du nez arrive dès le premier.</li>
+        <li><cite>Le Jeu de l’amour et du hasard</cite>, Marivaux<br>Maîtres et valets échangent leurs habits le même jour.</li>
+        <li><cite>Ubu roi</cite>, Alfred Jarry<br>Le premier mot a fait scandale en 1896.</li>
+      </ul>
+    </section>
+    <section class="rayon" role="tabpanel" id="sciences" aria-labelledby="t-sciences" style="--c:#8f3f0c">
+      <div><h2>Sciences</h2><p>Nature, mathématiques, astronomie. Des livres pour curieux, pas des manuels.</p></div>
+      <ul>
+        <li><cite>Souvenirs entomologiques</cite>, Jean-Henri Fabre<br>Des insectes observés dans son jardin de Sérignan.</li>
+        <li><cite>Histoire d’un ruisseau</cite>, Élisée Reclus<br>Un géographe suit l’eau depuis la source.</li>
+        <li><cite>L’Origine des espèces</cite>, Charles Darwin<br>Le premier chapitre parle surtout de pigeons.</li>
+      </ul>
+    </section>
+    <section class="rayon" role="tabpanel" id="occasion" aria-labelledby="t-occasion" style="--c:#6b4a35">
+      <div><h2>Occasion</h2><p>Au sous-sol, de 1 à 8 €. Les arrivages sont posés sur la table du bas de l’escalier.</p></div>
+      <ul>
+        <li><cite>Vous vendez des livres ?</cite><br>Apportez-les le mardi ou le jeudi matin, vingt à la fois au plus.</li>
+        <li><cite>Ce qu’on reprend</cite><br>Romans, bandes dessinées, livres d’art et jeunesse en bon état.</li>
+        <li><cite>Ce qu’on ne reprend pas</cite><br>Les encyclopédies, les manuels scolaires et les livres annotés.</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="commande" id="commander">
+    <div class="page">
+      <h2>Commander un livre</h2>
+      <div>
+        <p>Donnez le titre et l’auteur. On vous rappelle quand il est là, et vous payez en venant le chercher.</p>
+        <p><a class="tel" href="tel:+33465710186">04 65 71 01 86</a></p>
+        <p>Ou par écrit : <a href="mailto:bonjour@ledosrond.example">bonjour@ledosrond.example</a></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="pratique page">
+    <section id="horaires">
+      <h2>Horaires</h2>
+      <table data-horaires data-fermes="12-25 1-1 5-1">
+        <tbody>
+          <tr data-j="1" data-h=""><th scope="row">Lundi</th><td>Fermé</td></tr>
+          <tr data-j="2" data-h="10:00-13:00 14:30-19:00"><th scope="row">Mardi</th><td>10 h à 13 h, 14 h 30 à 19 h</td></tr>
+          <tr data-j="3" data-h="10:00-19:00"><th scope="row">Mercredi</th><td>10 h à 19 h</td></tr>
+          <tr data-j="4" data-h="10:00-13:00 14:30-19:00"><th scope="row">Jeudi</th><td>10 h à 13 h, 14 h 30 à 19 h</td></tr>
+          <tr data-j="5" data-h="10:00-13:00 14:30-19:00"><th scope="row">Vendredi</th><td>10 h à 13 h, 14 h 30 à 19 h</td></tr>
+          <tr data-j="6" data-h="10:00-19:00"><th scope="row">Samedi</th><td>10 h à 19 h</td></tr>
+          <tr data-j="0" data-h=""><th scope="row">Dimanche</th><td>Fermé</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="plan" id="venir">
+      <h2>Venir</h2>
+      <svg viewBox="0 0 400 250" role="img" aria-label="Plan : la librairie est rue des Relieurs, entre l'école et le canal.">
+        <path fill="#b9cba4" d="M0 0h400v250H0z"/>
+        <path fill="none" stroke="#7fb0b8" stroke-width="30" d="M-10 226c110-34 190 26 420-22"/>
+        <g fill="none" stroke="#f3f6ec"><path stroke-width="24" d="M-10 128 410 96"/><path stroke-width="16" d="M112-10l22 220M296-10l-6 212"/></g>
+        <path fill="#94ab7c" d="M150 22h112v58l-104 9z"/><text x="184" y="60">École</text>
+        <text x="146" y="121" transform="rotate(-4.4 146 121)">Rue des Relieurs</text>
+        <text x="22" y="222" transform="rotate(-9 22 222)">Canal</text>
+        <path fill="#a3211a" stroke="#f3f6ec" stroke-width="4" d="M232 128h38v36h-38z"/>
+      </svg>
+      <p><strong>14, rue des Relieurs</strong><br>Saint-Exemple</p>
+    </section>
+    <section>
+      <h2>Bon à savoir</h2>
+      <dl>
+        <dt>Entrée</dt><dd>De plain-pied. Le sous-sol a dix marches : dites ce que vous cherchez, on remonte les livres.</dd>
+        <dt>Paiement</dt><dd>Carte, espèces, chèques-lire.</dd>
+        <dt>Club de lecture</dt><dd>Le premier jeudi du mois à 19 h 15, sans inscription.</dd>
+      </dl>
+    </section>
+  </div>
+</main>
+<footer><div class="page"><p>Site de démonstration fait par <a href="https://glime32.github.io/portfolio/fr/">glime32</a>. Sur le site d’une vraie librairie, le plan ouvre l’itinéraire dans le téléphone. <a href="../CREDITS.txt">Licences des polices</a>.</p></div></footer>
+<script src="../commun.js" defer></script>
+<script>
+const dos = [...document.querySelectorAll('[role=tab]')];
+function ouvrir(choisi) {
+  for (const d of dos) {
+    const oui = d === choisi;
+    d.setAttribute('aria-selected', oui);
+    d.tabIndex = oui ? 0 : -1;
+    document.getElementById(d.getAttribute('aria-controls')).hidden = !oui;
+  }
+}
+dos.forEach((d, i) => {
+  d.addEventListener('click', () => ouvrir(d));
+  d.addEventListener('keydown', (e) => {
+    const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: dos.length - 1 }[e.key];
+    if (n === undefined) return;
+    e.preventDefault();
+    const suivant = dos[(n + dos.length) % dos.length];
+    ouvrir(suivant); suivant.focus();
+  });
+});
+ouvrir(dos[0]);
+</script>
+</body>
+</html>

@@ -14,6 +14,7 @@ const projects = defineCollection({
     caseStudy: z.boolean().default(false),
     status: z.enum(['in-progress', 'released', 'archived']).default('released'),
     repo: z.url().optional(),
+    demo: z.string().optional(),
     cover: z.string().optional(),
     coverAlt: z.string().optional(),
     video: z.string().optional(),
