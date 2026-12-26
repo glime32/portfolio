@@ -5,7 +5,7 @@ export async function projectsFor(lang: Locale) {
   const all = await getCollection('projects', ({ id }) => id.startsWith(`${lang}/`));
   return all
     .map((project) => ({ project, slug: project.id.slice(lang.length + 1) }))
-    .sort((a, b) => b.project.data.date.getTime() - a.project.data.date.getTime() || Number(b.project.data.caseStudy) - Number(a.project.data.caseStudy));
+    .sort((a, b) => b.project.data.date.getTime() - a.project.data.date.getTime() || Number(Boolean(b.project.data.demo)) - Number(Boolean(a.project.data.demo)) || Number(b.project.data.caseStudy) - Number(a.project.data.caseStudy));
 }
 
 export async function services() {
